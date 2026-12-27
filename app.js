@@ -1,21 +1,16 @@
-// ============================================================================
-// DIELINE ATELIER — INTERACTIVE BEFORE/AFTER SLIDER, CAD VIEWER & MOQ ESTIMATOR
-// ============================================================================
-
 const CASE_STUDIES = {
   coffee: {
     before: '/assets/case-studies/coffee_before.jpg',
     after: '/assets/case-studies/coffee_after.jpg',
-    caption: 'Drag slider: KŌBŌ Roasters — FEFCO 0427 Mailer + Botanical Tissue + QR Brew Card'
+    caption: 'Kobo Coffee: inside-lid print, custom bean tissue wrap, round sticker, and QR brew card.'
   },
   matcha: {
     before: '/assets/case-studies/matcha_before.jpg',
     after: '/assets/case-studies/matcha_after.jpg',
-    caption: 'Drag slider: AOI Ceremonial Matcha — Moss Interior Flood + Washi Tissue + Ritual QR Card'
+    caption: 'Aoi Matcha: deep green inside lid, botanical tissue paper, round seal, and QR preparation card.'
   }
 };
 
-// 1. Before / After Drag & Touch Comparison Slider
 (function initBeforeAfterSlider() {
   const viewport = document.getElementById('baViewport');
   const beforeWrap = document.getElementById('baBeforeWrap');
@@ -61,25 +56,21 @@ const CASE_STUDIES = {
   });
 })();
 
-// 2. Switch Case Study (Specialty Coffee <-> Ceremonial Matcha)
 function switchCaseStudy(key) {
   const data = CASE_STUDIES[key];
   if (!data) return;
-
   document.getElementById('imgBefore').src = data.before;
   document.getElementById('imgAfter').src = data.after;
   document.getElementById('caseCaptionText').textContent = data.caption;
 
-  document.querySelectorAll('.tab-btn').forEach((btn) => {
+  document.querySelectorAll('[data-case]').forEach((btn) => {
     btn.classList.toggle('active', btn.dataset.case === key);
   });
 
-  // Reset slider cleanly to 48% split
   document.getElementById('baBeforeWrap').style.clipPath = 'inset(0 52% 0 0)';
   document.getElementById('baHandle').style.left = '48%';
 }
 
-// 3. Switch CAD Pre-Press Blueprint
 function switchCad(mode) {
   const img = document.getElementById('cadDisplayImg');
   const b1 = document.getElementById('btnCad1');
@@ -95,12 +86,11 @@ function switchCad(mode) {
   }
 }
 
-// 4. Low-MOQ Print Unit Economics Estimator
 const MOQ_TIERS = {
-  30:  { box: '$2.18', extras: '$0.52', breakeven: '~13 Repeat Orders' },
-  100: { box: '$1.64', extras: '$0.38', breakeven: '~12 Repeat Orders' },
-  250: { box: '$1.29', extras: '$0.27', breakeven: '~11 Repeat Orders' },
-  500: { box: '$0.98', extras: '$0.21', breakeven: '~10 Repeat Orders' }
+  30:  { box: '$2.18 / box', extras: '$0.52 / set' },
+  100: { box: '$1.64 / box', extras: '$0.38 / set' },
+  250: { box: '$1.29 / box', extras: '$0.27 / set' },
+  500: { box: '$0.98 / box', extras: '$0.21 / set' }
 };
 
 function updateCalc(qty, btnEl) {
@@ -108,33 +98,28 @@ function updateCalc(qty, btnEl) {
   if (!tier) return;
   document.getElementById('valBoxUnit').textContent = tier.box;
   document.getElementById('valExtrasUnit').textContent = tier.extras;
-  document.getElementById('valBreakeven').textContent = tier.breakeven;
-
   document.querySelectorAll('.qty-btn').forEach((b) => b.classList.remove('active'));
   if (btnEl) btnEl.classList.add('active');
 }
 
-// 5. Instant Concept Request Handler (Zero-Friction Direct Studio Dispatch)
 function submitConceptRequest(e) {
   e.preventDefault();
   const brand = document.getElementById('fBrand').value.trim();
   const url = document.getElementById('fUrl').value.trim();
   const email = document.getElementById('fEmail').value.trim();
-  const focus = document.getElementById('fFocus').value;
   const notes = document.getElementById('fNotes').value.trim();
 
-  const subject = encodeURIComponent(`Free 3D Unboxing Concept Request — ${brand}`);
+  const subject = encodeURIComponent(`Box preview request: ${brand}`);
   const body = encodeURIComponent(
-    `Brand Name: ${brand}\n` +
-    `Website / IG: ${url}\n` +
-    `Founder Email: ${email}\n` +
-    `Product Format: ${focus}\n` +
-    `Timeline / Notes: ${notes || 'Standard Low-MOQ Mailer Kit ($490)'}\n`
+    `Brand: ${brand}\n` +
+    `Website or Instagram: ${url}\n` +
+    `Email: ${email}\n` +
+    `Notes: ${notes || 'None'}\n`
   );
 
   const feedback = document.getElementById('formFeedback');
   feedback.style.display = 'block';
-  feedback.textContent = `✓ Opening pre-filled studio dispatch for ${brand} — or email rayane.audit.studio@gmail.com directly.`;
+  feedback.textContent = `Opening your email app. You can also write directly to rayane.audit.studio@gmail.com.`;
 
   window.location.href = `mailto:rayane.audit.studio@gmail.com?subject=${subject}&body=${body}`;
 }

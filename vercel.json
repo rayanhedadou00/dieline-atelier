@@ -2,6 +2,12 @@
   "version": 2,
   "cleanUrls": true,
   "trailingSlash": false,
+  "rewrites": [
+    {
+      "source": "/assets/case-studies/:path*",
+      "destination": "https://raw.githubusercontent.com/rayanhedadou00/dieline-atelier/main/assets/case-studies/:path*"
+    }
+  ],
   "headers": [
     {
       "source": "/assets/(.*)",
