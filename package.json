@@ -1,0 +1,10 @@
+{
+  "name": "dieline-atelier-web",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Dieline Atelier — Specialty Coffee & Ceremonial Matcha Pre-Press Packaging Engineering Studio",
+  "scripts": {
+    "dev": "npx --yes serve . -l 4173",
+    "start": "npx --yes serve . -l 4173"
+  }
+}
